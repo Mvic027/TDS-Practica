@@ -22,8 +22,8 @@
 	✅ RepositorioAlertas (interfaz) & ✅ RepositorioAlertasMemoria (Singleton): Almacena las Alertas activas y el historial de Notificaciones.
 
 3. Módulo de Importación Externa (umu.tds.importacion) Cumple con la exigencia del enunciado de aplicar Patrón Adaptador y Patrón Método Factoría para leer ficheros externos.   
-	⏳ ImportadorGastos (interfaz - Target del Adaptador): Método List<Gasto> importar(File fichero).
-	⏳ AdaptadorCSVBanco (implements ImportadorGastos - Adapter): Lee el formato concreto del CSV proporcionado (tds-ejemplo-datos-gastos.csv) y lo traduce a objetos Gasto de tu 			dominio (creando o buscando la Categoria correspondiente).   
+	✅ ImportadorGastos (interfaz - Target del Adaptador): Método List<Gasto> importar(File fichero).
+	✅ AdaptadorCSVBanco (implements ImportadorGastos - Adapter): Lee el formato concreto del CSV proporcionado (tds-ejemplo-datos-gastos.csv) y lo traduce a objetos Gasto de tu 			dominio (creando o buscando la Categoria correspondiente).   
 	⏳ FactoriaImportadores (Factory Method / Simple Factory): Dado un fichero o extensión/tipo (ej. "CSV_BANCO"), instancia y devuelve el ImportadorGastos adecuado sin acoplar al 		controlador con las clases concretas de lectura.
 
 4. Capa de Controlador (umu.tds.controlador) Actúa como fachada única (Patrón Controlador GRASP + Patrón Singleton) coordinando repositorios, evaluación de alertas y casos de uso.   
