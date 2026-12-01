@@ -27,6 +27,9 @@ public class Persona {
         // TODO 2: Suma 'cantidad' (puede ser positiva si pagó, o negativa si le toca pagar su parte)
     	this.saldo += cantidad; 
     }
+    protected void reiniciarSaldo() {
+        this.saldo = 0.0;
+    }
 
     
  // TODO 3: Implementa equals y hashCode basándote en 'nombre' (ignorando mayúsculas/minúsculas, igual que en Categoria.java)

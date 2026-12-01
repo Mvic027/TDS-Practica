@@ -65,7 +65,9 @@ public class Gasto {
 
     // Sobrecarga de actualización por si se edita un gasto compartido y cambia también quién lo pagó
     public void actualizar(String concepto, double cuantia, LocalDate fecha, Categoria categoria, Persona pagador) {
-        String conceptoValido = validarConcepto(concepto);
+    	Persona pagadorValido = validarPagador(pagador); 
+    	
+    	String conceptoValido = validarConcepto(concepto);
         double cuantiaValida = validarCuantia(cuantia);
         LocalDate fechaValida = validarFecha(fecha);
         Categoria categoriaValida = validarCategoria(categoria);
@@ -74,7 +76,7 @@ public class Gasto {
         this.cuantia = cuantiaValida;
         this.fecha = fechaValida;
         this.categoria = categoriaValida;
-        this.pagador = pagador;
+        this.pagador = pagadorValido;
     }
 
     private static String validarConcepto(String concepto) {
@@ -95,6 +97,11 @@ public class Gasto {
 
     private static Categoria validarCategoria(Categoria categoria) {
         return Objects.requireNonNull(categoria, "La categoría no puede ser nula");
+    }
+    private  Persona validarPagador(Persona nuevoPagador) {
+        if ((this.pagador == null) != (nuevoPagador == null))
+            throw new IllegalArgumentException("No se puede añadir ni quitar el pagador de un gasto");
+        return nuevoPagador;
     }
 
     @Override

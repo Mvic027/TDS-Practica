@@ -12,7 +12,7 @@ public final class FiltroGastos {
 	
 	public static List<Gasto> filtrar (List<Gasto> gastos, List<Month> meses, LocalDate fechaInicio, LocalDate fechaFin, List<Categoria> categorias){
 		Objects.requireNonNull(gastos,"La lista de gastos no puede estar vacía");
-		if(fechaInicio == null && fechaFin == null && fechaInicio.isAfter(fechaFin)) {
+		if(fechaInicio != null && fechaFin != null && fechaInicio.isAfter(fechaFin)) {
 			throw new IllegalArgumentException("No puede haber una fecha null ni fechaInicio > fechaFin");
 		}
 		//Formamos la condicion del stream, que empieza aceptando todo
