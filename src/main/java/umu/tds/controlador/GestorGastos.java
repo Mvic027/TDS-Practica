@@ -6,6 +6,8 @@ import java.util.UUID;
 
 import umu.tds.dominio.Categoria;
 import umu.tds.dominio.Gasto;
+import umu.tds.repositorio.RepositorioCategorias;
+import umu.tds.repositorio.RepositorioCategoriasMemoria;
 import umu.tds.repositorio.RepositorioGastos;
 import umu.tds.repositorio.RepositorioGastosMemoria;
 
@@ -14,9 +16,11 @@ import umu.tds.repositorio.RepositorioGastosMemoria;
 public class GestorGastos {
 	private static GestorGastos unicaInstancia;
 	private final RepositorioGastos repositorioGastos;
+	private final RepositorioCategorias repositorioCategorias;
 	
 	private GestorGastos() {
 		repositorioGastos = RepositorioGastosMemoria.getInstancia();
+		repositorioCategorias = RepositorioCategoriasMemoria.getInstancia();
 	}
 	
 	public static GestorGastos getUnicaInstancia() {
@@ -47,6 +51,9 @@ public class GestorGastos {
 	public List<Gasto> obtenerGastos(){
 		return repositorioGastos.listarGastos();
 	}
+	   public List<Categoria> obtenerCategorias() {            // ← 3. nuevo método
+	        return repositorioCategorias.listarCategorias();
+	    }
 	
 	
 }
